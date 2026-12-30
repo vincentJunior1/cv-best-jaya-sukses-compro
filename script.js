@@ -3,7 +3,7 @@ const products = [
           n: 'Single Face Corrugated Roll B/Flute & E/Flute',
           id: 'Roll Corrugated Single Face B/Flute & E/Flute',
           c: 'corrugated',
-          crop: [76, 674, 323, 163],
+          asset: 'assets/products/corrugated-paper-roll.webp',
           d: 'Corrugated roll for protective packaging and wrapping.',
           di: 'Roll corrugated untuk pembungkus dan pelindung produk.',
         },
@@ -11,7 +11,7 @@ const products = [
           n: 'Die Cut Box Cake / Food / Gift',
           id: 'Die Cut Box Kue / Makanan / Hadiah',
           c: 'boxes',
-          crop: [434, 674, 321, 163],
+          asset: 'assets/products/die-cut-box.webp',
           d: 'Die cut box options for cakes, food and gifts.',
           di: 'Pilihan kotak die cut untuk kue, makanan dan hadiah.',
         },
@@ -19,7 +19,7 @@ const products = [
           n: 'Kraftboard Laminated',
           id: 'Kraftboard Laminasi',
           c: 'paper',
-          crop: [789, 674, 319, 163],
+          asset: 'assets/products/kraftboard-laminated.webp',
           d: 'Laminated board for packaging applications.',
           di: 'Board berlaminasi untuk kebutuhan pengemasan.',
         },
@@ -27,7 +27,7 @@ const products = [
           n: 'Single Face Corrugated Sheet B/Flute & E/Flute',
           id: 'Lembaran Corrugated B/Flute & E/Flute',
           c: 'corrugated',
-          crop: [1144, 674, 316, 163],
+          asset: 'assets/products/corrugated-sheet.webp',
           d: 'Corrugated sheets for protective packaging requirements.',
           di: 'Lembaran corrugated untuk kebutuhan pengemasan pelindung.',
         },
@@ -35,7 +35,7 @@ const products = [
           n: 'Single Face EF Kraft Board Duplex',
           id: 'Single Face EF Kraft Board Duplex',
           c: 'corrugated',
-          crop: [789, 674, 319, 163],
+          asset: 'assets/products/kraft-board-duplex-placeholder.webp',
           d: 'Kraft board duplex options. Request a quote for specifications.',
           di: 'Pilihan kraft board duplex. Hubungi kami untuk spesifikasi.',
         },
@@ -43,7 +43,7 @@ const products = [
           n: 'Kraft Paper Roll',
           id: 'Roll Kertas Kraft',
           c: 'paper',
-          crop: [735, 130, 360, 185],
+          asset: 'assets/products/kraft-paper-roll-placeholder.webp',
           d: 'Kraft paper in roll format. Contact sales for available sizes.',
           di: 'Kertas kraft dalam bentuk roll. Hubungi sales untuk ukuran.',
         },
@@ -110,17 +110,12 @@ const products = [
         ['Retail & Offset Printing', 'Retail & Percetakan Offset'],
       ];
       function photo(p) {
-        let [x, y, w, h] = p.crop;
         return (
-          '<div class="photo" role="img" aria-label="Illustrative product photo" style="--x:' +
-          x +
-          ';--y:' +
-          y +
-          ';--w:' +
-          w +
-          ';--h:' +
-          h +
-          '"></div>'
+          '<div class="photo"><img src="' +
+          p.asset +
+          '" alt="' +
+          (lang === 'id' ? p.id : p.n) +
+          '" loading="lazy" /></div>'
         );
       }
       function render() {
@@ -136,7 +131,7 @@ const products = [
           ? list
               .map(
                 ({ p, i }) =>
-                  '<article class="product">' +
+                  '<article class="product reveal-item">' +
                   photo(p) +
                   '<div class="product-copy"><span class="category">' +
                   t(p.c) +
@@ -155,7 +150,7 @@ const products = [
             (lang === 'id' ? 'Tidak ada produk ditemukan.' : 'No matching products.') +
             '</div>';
         document.getElementById('industryList').innerHTML = industries
-          .map((x) => '<div class="industry"><b>✓</b>' + x[lang === 'id' ? 1 : 0] + '</div>')
+          .map((x) => '<div class="industry reveal-item"><b>✓</b>' + x[lang === 'id' ? 1 : 0] + '</div>')
           .join('');
         let s = document.getElementById('quoteProduct'),
           prev = s.value;
@@ -170,6 +165,7 @@ const products = [
           (lang === 'id' ? 'Lainnya' : 'Other') +
           '</option>';
         s.value = prev;
+        observeRevealItems();
       }
       const dialog = document.getElementById('productDialog');
       function showDetail(i) {
@@ -274,4 +270,38 @@ const products = [
           encodeURIComponent(body);
       });
       document.getElementById('year').textContent = new Date().getFullYear();
+
+      let revealObserver = null;
+      function observeRevealItems() {
+        const elements = document.querySelectorAll('.reveal, .reveal-item');
+        if (!('IntersectionObserver' in window)) {
+          elements.forEach((element) => element.classList.add('is-visible'));
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px' },
+          );
+        }
+        elements.forEach((element) => {
+          if (!element.classList.contains('reveal-observed')) {
+            element.classList.add('reveal-observed');
+            revealObserver.observe(element);
+          }
+        });
+      }
+
+      document.querySelectorAll(
+        '.trust, .section-head, .catalog-tools, .about > div, .contact-grid > div, .contact-grid form',
+      ).forEach((element) => element.classList.add('reveal'));
+
+      document.documentElement.classList.add('reveal-ready');
       render();
