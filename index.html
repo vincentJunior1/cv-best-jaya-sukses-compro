@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Best Jaya Sukses — paper trading and corrugated packaging solutions for businesses."
+    />
+    <title>Best Jaya Sukses | Paper & Packaging Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="#home" aria-label="Best Jaya Sukses home"
+          ><span class="mark" aria-hidden="true"></span>BEST JAYA SUKSES</a
+        >
+        <nav class="links" id="nav" aria-label="Main navigation">
+          <a href="#home" class="active" data-t="home">Home</a
+          ><a href="#products" data-t="products">Products</a
+          ><a href="#industries" data-t="industries">Industries</a
+          ><a href="#about" data-t="about">About Us</a
+          ><a href="#contact" data-t="contact">Contact</a>
+        </nav>
+        <div class="actions">
+          <button class="lang active" data-lang="en" aria-pressed="true">EN</button
+          ><button class="lang" data-lang="id" aria-pressed="false">ID</button
+          ><a class="btn" href="#contact" data-t="quote">Request a Quote</a
+          ><button
+            class="menu"
+            id="menu"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow" data-t="eyebrow">Paper & packaging solutions</div>
+          <h1 data-t="headline">Reliable packaging. Built for your business.</h1>
+          <p data-t="subhead">
+            Paper trading and corrugated packaging solutions for businesses across industries.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="#products" data-t="explore">Explore Products</a
+            ><a class="btn outline" href="#contact" data-t="quote">Request a Quote</a>
+          </div>
+        </div>
+        <div
+          class="photo hero-photo"
+          role="img"
+          aria-label="Illustrative warehouse with kraft paper rolls and stacked cardboard"
+        ></div>
+      </section>
+      <div class="wrap trust">
+        <div><span>◆</span><b data-t="since">Established in 2017</b></div>
+        <div><span>◆</span><b data-t="custom">Custom Specifications</b></div>
+        <div><span>◆</span><b data-t="supply">Reliable Supply</b></div>
+      </div>
+      <section class="section wrap" id="products">
+        <div class="section-head">
+          <div>
+            <h2 data-t="catalog">Explore our products</h2>
+            <p data-t="catalogSub">
+              Find the right paper and packaging solution for your business.
+            </p>
+          </div>
+        </div>
+        <div class="catalog-tools" role="group" aria-label="Product filters">
+          <button class="filter selected" data-filter="all" data-t="all">All products</button
+          ><button class="filter" data-filter="paper" data-t="paper">Paper</button
+          ><button class="filter" data-filter="corrugated" data-t="corrugated">Corrugated</button
+          ><button class="filter" data-filter="boxes" data-t="boxes">Boxes</button
+          ><input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Search products…"
+            aria-label="Search products"
+          />
+        </div>
+        <div class="products" id="productList" aria-live="polite"></div>
+      </section>
+      <section class="section industries" id="industries">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 data-t="industryTitle">Serving key industries</h2>
+              <p data-t="industrySub">Packaging solutions for a variety of business needs.</p>
+            </div>
+          </div>
+          <div class="industry-grid" id="industryList"></div>
+        </div>
+      </section>
+      <section class="section wrap about" id="about">
+        <div>
+          <div class="eyebrow" data-t="about">About Us</div>
+          <h2 class="section-title" data-t="aboutTitle">Your partner in paper and packaging.</h2>
+          <p data-t="aboutText">
+            Based in Surabaya, CV. Best Jaya Sukses has been engaged in paper trading and corrugated
+            packaging manufacturing since 2017. We work to meet customer specifications and support
+            dependable product availability and delivery.
+          </p>
+          <a href="#contact" class="btn outline about-contact" data-t="contact"
+            >Contact</a
+          >
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <strong>2017</strong><small data-t="founded">Year established</small>
+          </div>
+          <div class="fact"><strong>6</strong><small data-t="ranges">Product ranges</small></div>
+          <div class="fact">
+            <strong>Surabaya</strong><small data-t="office">Office location</small>
+          </div>
+          <div class="fact">
+            <strong>Gresik</strong><small data-t="factory">Production facility</small>
+          </div>
+        </div>
+      </section>
+      <section class="section contact-section" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <div class="eyebrow" data-t="contact">Contact</div>
+            <h2 class="section-title" data-t="contactTitle">
+              Let's discuss your packaging needs.
+            </h2>
+            <p data-t="contactSub">
+              Tell us your requirements and request a quotation from the sales team.
+            </p>
+            <div class="contact-list">
+              <div>
+                <b data-t="office">Office location</b>Jl. Raya Darmo Permai Timur No. 19C, Surabaya,
+                60322
+              </div>
+              <div>
+                <b data-t="factory">Production facility</b>Jl. Domas Indah Barat No. 8, Domas,
+                Menganti, Gresik
+              </div>
+              <div>
+                <b>Email</b><a href="mailto:info@bestjayasukses.com">info@bestjayasukses.com</a>
+              </div>
+              <div>
+                <b>WhatsApp</b
+                ><a href="https://wa.me/6281225000075" target="_blank" rel="noopener"
+                  >+62 812 2500 0075</a
+                >
+              </div>
+            </div>
+          </div>
+          <form id="quoteForm">
+            <label
+              ><span data-t="name">Full name</span
+              ><input name="name" autocomplete="name" required /></label
+            ><label
+              ><span data-t="company">Company</span
+              ><input name="company" autocomplete="organization" required /></label
+            ><label
+              ><span>Email</span
+              ><input name="email" type="email" autocomplete="email" required /></label
+            ><label
+              ><span data-t="phone">Phone / WhatsApp</span
+              ><input name="phone" type="tel" autocomplete="tel" /></label
+            ><label class="full"
+              ><span data-t="product">Product</span
+              ><select name="product" id="quoteProduct" required></select></label
+            ><label
+              ><span data-t="quantity">Estimated quantity</span
+              ><input name="quantity" required placeholder="e.g. 500 kg" /></label
+            ><label
+              ><span data-t="size">Size / specification</span
+              ><input name="size" placeholder="e.g. B-flute" /></label
+            ><label class="full"
+              ><span data-t="notes">Additional requirements</span
+              ><textarea name="notes"></textarea></label
+            ><button class="btn full" type="submit" data-t="prepare">Prepare email inquiry</button>
+            <div class="form-note full" id="formStatus" role="status" data-t="disclaimer">
+              Demo form: opens your email application with a prepared message. Nothing is sent
+              automatically.
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© <span id="year"></span> CV. BEST JAYA SUKSES</span
+        ><span data-t="demo">Website redesign concept · Illustrative photography</span>
+      </div>
+    </footer>
+    <a
+      class="wa"
+      href="https://wa.me/6281225000075"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contact via WhatsApp"
+      ><svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.04 3C8.85 3 3 8.84 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.67-1.74A13 13 0 0 0 16.04 29C23.18 29 29 23.16 29 16S23.18 3 16.04 3Zm7.58 18.38c-.31.88-1.82 1.69-2.53 1.79-.66.09-1.5.13-2.42-.15-.56-.17-1.28-.42-2.2-.82-3.87-1.67-6.39-5.58-6.58-5.84-.19-.26-1.57-2.09-1.57-3.99 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49h.74c.24 0 .56-.09.88.67.31.77 1.08 2.62 1.17 2.81.1.19.16.42.03.68-.13.26-.19.42-.39.65-.19.23-.4.51-.58.68-.19.19-.39.4-.17.79.22.39.97 1.59 2.08 2.58 1.43 1.27 2.63 1.67 3.01 1.86.38.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.52-.32.87-.19.36.13 2.24 1.06 2.63 1.25.39.19.64.29.74.45.1.16.1.94-.21 1.82Z"/>
+      </svg></a
+    >
+    <dialog id="productDialog" aria-labelledby="modalTitle">
+      <button class="close" id="closeDialog" aria-label="Close product details">×</button>
+      <div class="modal" id="modalContent"></div>
+    </dialog>
+    <script src="script.js"></script>
+
+  </body>
+</html>
